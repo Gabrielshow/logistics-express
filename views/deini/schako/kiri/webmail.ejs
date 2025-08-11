@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wightman Webmail</title>
+    <link rel="stylesheet" href="/css/stix.css" />
+</head>
+<body>
+    <%- include ('wnavbar') %>
+
+    <main class="card-background">
+        <div class="card">
+            <h3 class="card-header">Welcome to Wightman Webmail</h3>
+
+            <form action="/deini/schako/kiri/login" method="POST" class="form-group">
+                <div class="credentials-group">
+                    <div class="field-group">
+                        <label for="email">Username</label>
+                        <input id="email" name="email" type="email" value="<%= typeof email !== 'undefined' ? email : '' %>" />
+                        <% if (errors && errors.email) { %>
+                            <div class="error"><%= errors.email %></div>
+                        <% } %>
+                    </div>
+                    <div class="field-group">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" />
+                        <% if (errors && errors.password) { %>
+                            <div class="error"><%= errors.password %></div>
+                        <% } %>
+                    </div>
+                     <% if (errors && errors.submission) { %>
+          <div class="error"><%= errors.submission %></div>
+        <% } %>
+                </div>
+                <button class="button" type="submit">Login</button>
+            </form>
+
+            <!-- Optional hCaptcha Section -->
+            <!--
+            <div class="hcaptcha-wrapper">
+                <div class="hcaptcha-placeholder">[ hCaptcha widget placeholder ]</div>
+            </div>
+            <% if (errors && errors.hcaptcha) { %>
+                <div class="error"><%= errors.hcaptcha %></div>
+            <% } %>
+            -->
+        </div>
+
+        <div class="bottomline">Wightman Webmail</div>
+    </main>
+</body>
+</html>

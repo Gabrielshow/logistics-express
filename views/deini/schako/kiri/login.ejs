@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link rel="stylesheet" href="/css/flash.css">
+</head>
+<body>
+  <%- include('navbar') %>
+
+  <div class="app-container">
+    <div class="modal">
+      <h1 class="tink">Log in</h1>
+      <form method="POST" action="/deini/schako/kiri/login" class="field">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" name="email" value="<%= typeof email !== 'undefined' ? email : '' %>" />
+          <% if (errors && errors.email) { %>
+            <div class="error"><%= errors.email %></div>
+          <% } %>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" type="password" name="password" />
+          <% if (errors && errors.password) { %>
+            <div class="error"><%= errors.password %></div>
+          <% } %>
+        </div>
+
+        <% if (errors && errors.submission) { %>
+          <div class="error"><%= errors.submission %></div>
+        <% } %>
+
+        <button type="submit" class="submit">Login</button>
+      </form>
+
+      <div class="form-footer">
+        <p class="blue"><a href="#">Privacy</a> | <a href="#"> Legal & Regulatory </a></p>
+        <p class="copyright">&copy; Bell Canada. All rights reserved</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
